@@ -19,7 +19,7 @@
         }
         
         .container {
-            max-width: 1000px;
+            max-width: 900px;
             margin: 0 auto;
             background: white;
             padding: 30px;
@@ -31,299 +31,205 @@
             color: #333;
             margin-bottom: 10px;
             font-size: 32px;
+            text-align: center;
         }
         
         .subtitle {
             color: #666;
             margin-bottom: 30px;
             font-size: 14px;
+            text-align: center;
         }
         
-        .login-section {
+        /* Manager Section */
+        .manager-section {
             margin-bottom: 30px;
             padding: 25px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #fff3e0;
             border-radius: 10px;
-            color: white;
+            border-left: 5px solid #ff9800;
         }
         
-        .login-section h2 {
+        .manager-section h2 {
+            color: #e65100;
             margin-bottom: 15px;
             font-size: 20px;
         }
         
-        .role-selection {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 20px;
-        }
-        
-        .role-btn {
-            flex: 1;
-            padding: 12px;
-            background: rgba(255,255,255,0.2);
-            border: 2px solid rgba(255,255,255,0.3);
-            color: white;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.3s;
-            font-size: 16px;
-        }
-        
-        .role-btn:hover {
-            background: rgba(255,255,255,0.3);
-        }
-        
-        .role-btn.active {
-            background: white;
-            color: #667eea;
-            border-color: white;
-            font-weight: bold;
-        }
-        
-        .name-input-section {
-            display: none;
-            margin-top: 15px;
-        }
-        
-        .name-input-section input {
-            width: 100%;
-            padding: 12px;
-            font-size: 16px;
-            border: 2px solid rgba(255,255,255,0.3);
-            border-radius: 8px;
-            background: rgba(255,255,255,0.9);
-            margin-bottom: 10px;
-        }
-        
-        .login-btn {
-            width: 100%;
-            padding: 12px;
-            background: white;
-            color: #667eea;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: transform 0.2s;
-        }
-        
-        .login-btn:hover {
-            transform: translateY(-2px);
-        }
-        
-        .current-user {
-            display: none;
-            margin-bottom: 30px;
-            padding: 15px;
-            background: #e8f5e9;
-            border-radius: 8px;
-            border-left: 4px solid #4CAF50;
-        }
-        
-        .current-user strong {
-            color: #2e7d32;
-        }
-        
-        .logout-btn {
-            margin-left: 15px;
-            padding: 6px 12px;
-            background: #f44336;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 14px;
-        }
-        
-        .logout-btn:hover {
-            background: #da190b;
-        }
-        
-        .manager-section {
-            display: none;
-            margin-bottom: 30px;
-            padding: 25px;
-            background: #fff8e1;
-            border-radius: 10px;
-            border-left: 4px solid #ffc107;
-        }
-        
-        .manager-section h2 {
-            color: #f57c00;
-            margin-bottom: 15px;
-        }
-        
-        .create-shift {
+        .create-shift-form {
             display: flex;
             gap: 10px;
             flex-wrap: wrap;
         }
         
-        .create-shift input {
+        .create-shift-form input {
             flex: 1;
-            min-width: 200px;
+            min-width: 180px;
             padding: 12px;
             font-size: 16px;
             border: 2px solid #ddd;
             border-radius: 8px;
         }
         
-        .create-shift input:focus {
+        .create-shift-form input:focus {
             outline: none;
-            border-color: #ffc107;
+            border-color: #ff9800;
         }
         
-        button {
-            padding: 12px 20px;
-            background: #2196F3;
+        .create-btn {
+            padding: 12px 25px;
+            background: #ff9800;
             color: white;
             border: none;
             cursor: pointer;
-            transition: all 0.3s;
             border-radius: 8px;
             font-size: 16px;
-            font-weight: 500;
+            font-weight: bold;
+            transition: all 0.3s;
         }
         
-        button:hover {
-            background: #1976D2;
+        .create-btn:hover {
+            background: #f57c00;
             transform: translateY(-2px);
         }
         
-        button:disabled {
-            background: #ccc;
-            cursor: not-allowed;
-            transform: none;
-        }
-        
-        .shifts-list {
+        /* Shifts List */
+        .shifts-section {
             margin-top: 30px;
         }
         
-        .shifts-list h2 {
+        .shifts-section h2 {
             color: #333;
             margin-bottom: 20px;
+            font-size: 24px;
         }
         
         .shift-card {
             background: white;
             padding: 20px;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
             border-radius: 10px;
             border: 2px solid #e0e0e0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
             transition: all 0.3s;
         }
         
         .shift-card:hover {
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
             transform: translateY(-2px);
         }
         
         .shift-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-            padding-bottom: 15px;
             border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
         }
         
-        .shift-info {
-            flex: 1;
+        .shift-date {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
         }
         
-        .shift-info div {
-            margin-bottom: 8px;
+        .shift-time {
             font-size: 16px;
+            color: #666;
         }
         
-        .shift-info strong {
-            color: #555;
-            display: inline-block;
-            width: 80px;
-        }
-        
-        .availability-section {
-            margin-top: 15px;
+        .shift-status {
+            margin: 15px 0;
             padding: 15px;
             background: #f5f5f5;
             border-radius: 8px;
         }
         
-        .availability-section h4 {
-            color: #666;
-            margin-bottom: 10px;
-            font-size: 14px;
+        .status-label {
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 8px;
         }
         
-        .availability-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 15px;
-        }
-        
-        .availability-badge {
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 14px;
-            font-weight: 500;
-        }
-        
-        .badge-available {
-            background: #c8e6c9;
+        .claimed-by {
+            font-size: 18px;
             color: #2e7d32;
-        }
-        
-        .badge-not-available {
-            background: #ffcdd2;
-            color: #c62828;
-        }
-        
-        .status-badge {
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 14px;
             font-weight: bold;
         }
         
-        .status-needs-staff {
-            background: #e3f2fd;
-            color: #1976D2;
+        .unclaimed {
+            font-size: 16px;
+            color: #1976d2;
+            font-style: italic;
         }
         
-        .status-filled {
-            background: #c8e6c9;
-            color: #2e7d32;
+        /* Claim Form */
+        .claim-form {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
         }
         
-        .available-btn {
+        .claim-form input {
+            flex: 1;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+        }
+        
+        .claim-form input:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+        
+        .claim-btn {
+            padding: 12px 25px;
             background: #4CAF50;
-            margin-right: 10px;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
         }
         
-        .available-btn:hover {
+        .claim-btn:hover {
             background: #45a049;
+            transform: translateY(-2px);
         }
         
-        .not-available-btn {
-            background: #f44336;
+        .unclaim-btn {
+            padding: 10px 20px;
+            background: #ff9800;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 10px;
         }
         
-        .not-available-btn:hover {
-            background: #da190b;
+        .unclaim-btn:hover {
+            background: #f57c00;
         }
         
         .delete-btn {
-            background: #9e9e9e;
+            padding: 10px 20px;
+            background: #f44336;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 8px;
             font-size: 14px;
-            padding: 8px 16px;
+            font-weight: bold;
+            margin-top: 10px;
+            margin-left: 10px;
         }
         
         .delete-btn:hover {
-            background: #757575;
+            background: #da190b;
         }
         
         .loading {
@@ -337,66 +243,56 @@
             text-align: center;
             padding: 40px;
             color: #999;
-        }
-        
-        .empty-state p {
             font-size: 18px;
-            margin-bottom: 10px;
         }
         
-        .action-buttons {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .create-shift-form {
+                flex-direction: column;
+            }
+            
+            .create-shift-form input,
+            .create-btn {
+                width: 100%;
+            }
+            
+            .claim-form {
+                flex-direction: column;
+            }
+            
+            .claim-form input,
+            .claim-btn {
+                width: 100%;
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
         <h1>📅 Shift Rota Lite</h1>
-        <p class="subtitle">Manager creates shifts • Team members mark availability • Updates sync instantly</p>
+        <p class="subtitle">Manager creates shifts • Staff claim shifts • Updates sync instantly across devices</p>
         
-        <!-- Login Section -->
-        <div class="login-section" id="loginSection">
-            <h2>👤 Who are you?</h2>
-            <div class="role-selection">
-                <button class="role-btn" onclick="selectRole('manager')" id="managerBtn">
-                    👔 Manager
-                </button>
-                <button class="role-btn" onclick="selectRole('staff')" id="staffBtn">
-                    👥 Staff Member
-                </button>
-            </div>
-            
-            <div class="name-input-section" id="nameInputSection">
-                <input 
-                    type="text" 
-                    id="nameInput" 
-                    placeholder="Enter your name"
-                    maxlength="30"
-                >
-                <button class="login-btn" onclick="login()">Continue</button>
-            </div>
-        </div>
-        
-        <!-- Current User Display -->
-        <div class="current-user" id="currentUserDisplay">
-            <strong>Logged in as:</strong> <span id="displayName"></span>
-            <button class="logout-btn" onclick="logout()">Logout</button>
-        </div>
-        
-        <!-- Manager Section -->
-        <div class="manager-section" id="managerSection">
-            <h2>➕ Create New Shift</h2>
-            <div class="create-shift">
+        <!-- Manager Section: Create Shifts -->
+        <div class="manager-section">
+            <h2>👔 Manager: Create New Shift</h2>
+            <div class="create-shift-form">
                 <input type="text" id="shiftDate" placeholder="Date (e.g., Monday Dec 11)">
                 <input type="text" id="shiftTime" placeholder="Time (e.g., 9am-5pm)">
-                <button onclick="createShift()">Create Shift</button>
+                <button class="create-btn" onclick="createShift()">➕ Create Shift</button>
             </div>
         </div>
         
         <!-- Shifts List -->
-        <div class="shifts-list">
+        <div class="shifts-section">
             <h2>📋 All Shifts</h2>
             <div id="shiftsList" class="loading">
                 Loading shifts...
@@ -406,14 +302,14 @@
 
     <!-- Firebase SDK v11 (Modular) -->
     <script type="module">
-        // Step 1: Import Firebase tools
+        // Import Firebase tools
         import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
-        import { getFirestore, collection, addDoc, onSnapshot, updateDoc, deleteDoc, doc, serverTimestamp, arrayUnion, arrayRemove } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
+        import { getFirestore, collection, addDoc, onSnapshot, updateDoc, deleteDoc, doc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
 
-        // Step 2: Your Firebase Configuration
-        // TODO: Replace this with YOUR actual Firebase config
+        // Your Firebase Configuration
+        // TODO: Replace with YOUR actual Firebase config
         const firebaseConfig = {
-            aapiKey: "AIzaSyA1iS35WyZbG6os0NJp-6t-WSrwPgMi134",
+            apiKey: "AIzaSyA1iS35WyZbG6os0NJp-6t-WSrwPgMi134",
   authDomain: "shift-rota-lite-12bc4.firebaseapp.com",
   projectId: "shift-rota-lite-12bc4",
   storageBucket: "shift-rota-lite-12bc4.firebasestorage.app",
@@ -422,92 +318,17 @@
   measurementId: "G-LVCSZ4RQWS"
 };
 
-        // Step 3: Initialize Firebase
+        // Initialize Firebase
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
-        // Step 4: Track current user and role
-        let currentUser = '';
-        let currentRole = ''; // 'manager' or 'staff'
-
-        // Step 5: Select role
-        window.selectRole = function(role) {
-            currentRole = role;
-            
-            // Update button styles
-            document.getElementById('managerBtn').classList.remove('active');
-            document.getElementById('staffBtn').classList.remove('active');
-            
-            if (role === 'manager') {
-                document.getElementById('managerBtn').classList.add('active');
-                document.getElementById('nameInput').placeholder = 'Enter manager name';
-            } else {
-                document.getElementById('staffBtn').classList.add('active');
-                document.getElementById('nameInput').placeholder = 'Enter your name';
-            }
-            
-            // Show name input section
-            document.getElementById('nameInputSection').style.display = 'block';
-            document.getElementById('nameInput').focus();
-        };
-
-        // Step 6: Login
-        window.login = function() {
-            const nameInput = document.getElementById('nameInput').value.trim();
-            
-            if (!nameInput) {
-                alert('Please enter your name!');
-                return;
-            }
-            
-            if (!currentRole) {
-                alert('Please select your role first!');
-                return;
-            }
-            
-            currentUser = nameInput;
-            
-            // Hide login section
-            document.getElementById('loginSection').style.display = 'none';
-            
-            // Show current user display
-            document.getElementById('currentUserDisplay').style.display = 'block';
-            document.getElementById('displayName').textContent = 
-                currentUser + (currentRole === 'manager' ? ' (Manager)' : ' (Staff)');
-            
-            // Show manager section if user is manager
-            if (currentRole === 'manager') {
-                document.getElementById('managerSection').style.display = 'block';
-            }
-        };
-
-        // Step 7: Logout
-        window.logout = function() {
-            currentUser = '';
-            currentRole = '';
-            
-            document.getElementById('loginSection').style.display = 'block';
-            document.getElementById('currentUserDisplay').style.display = 'none';
-            document.getElementById('managerSection').style.display = 'none';
-            
-            document.getElementById('nameInput').value = '';
-            document.getElementById('nameInputSection').style.display = 'none';
-            document.getElementById('managerBtn').classList.remove('active');
-            document.getElementById('staffBtn').classList.remove('active');
-        };
-
-        // Step 8: Create a new shift (Manager only)
+        // Create a new shift (Manager)
         window.createShift = async function() {
-            if (currentRole !== 'manager') {
-                alert('Only managers can create shifts!');
-                return;
-            }
-
             const date = document.getElementById('shiftDate').value.trim();
             const time = document.getElementById('shiftTime').value.trim();
 
             if (!date || !time) {
-                alert('Please fill in both date and time!');
+                alert('⚠️ Please fill in both date and time!');
                 return;
             }
 
@@ -515,10 +336,8 @@
                 await addDoc(collection(db, 'shifts'), {
                     date: date,
                     time: time,
-                    availableStaff: [],      // Array of staff who marked "Available"
-                    notAvailableStaff: [],   // Array of staff who marked "Not Available"
-                    createdAt: serverTimestamp(),
-                    createdBy: currentUser
+                    claimedBy: null,
+                    createdAt: serverTimestamp()
                 });
 
                 // Clear inputs
@@ -532,15 +351,15 @@
             }
         };
 
-        // Step 9: Listen for real-time updates
+        // Listen for real-time shift updates
         onSnapshot(collection(db, 'shifts'), (snapshot) => {
             const shiftsList = document.getElementById('shiftsList');
             
             if (snapshot.empty) {
                 shiftsList.innerHTML = `
                     <div class="empty-state">
-                        <p>📭 No shifts available yet</p>
-                        <small>${currentRole === 'manager' ? 'Create your first shift above!' : 'Check back later for new shifts'}</small>
+                        📭 No shifts available yet.<br>
+                        <small>Managers can create shifts above!</small>
                     </div>
                 `;
                 return;
@@ -552,171 +371,120 @@
                 const shift = docSnap.data();
                 const shiftId = docSnap.id;
                 
-                // Check if current user has marked availability
-                const isAvailable = shift.availableStaff?.includes(currentUser);
-                const isNotAvailable = shift.notAvailableStaff?.includes(currentUser);
-                
-                // Determine shift status
-                const hasSomeoneAvailable = shift.availableStaff?.length > 0;
-                const statusBadge = hasSomeoneAvailable 
-                    ? `<span class="status-badge status-filled">✅ Staff Available</span>`
-                    : `<span class="status-badge status-needs-staff">⚠️ Needs Staff</span>`;
-                
                 const shiftCard = document.createElement('div');
                 shiftCard.className = 'shift-card';
                 
-                // Build availability lists
-                let availabilityHTML = '';
+                let claimSection = '';
                 
-                if (shift.availableStaff?.length > 0 || shift.notAvailableStaff?.length > 0) {
-                    availabilityHTML = '<div class="availability-section">';
-                    
-                    if (shift.availableStaff?.length > 0) {
-                        availabilityHTML += '<h4>✅ Available:</h4><div class="availability-list">';
-                        shift.availableStaff.forEach(name => {
-                            availabilityHTML += `<span class="availability-badge badge-available">${name}</span>`;
-                        });
-                        availabilityHTML += '</div>';
-                    }
-                    
-                    if (shift.notAvailableStaff?.length > 0) {
-                        availabilityHTML += '<h4>❌ Not Available:</h4><div class="availability-list">';
-                        shift.notAvailableStaff.forEach(name => {
-                            availabilityHTML += `<span class="availability-badge badge-not-available">${name}</span>`;
-                        });
-                        availabilityHTML += '</div>';
-                    }
-                    
-                    availabilityHTML += '</div>';
-                }
-                
-                // Buttons for staff
-                let buttonsHTML = '';
-                
-                if (currentRole === 'staff' && currentUser) {
-                    buttonsHTML = '<div class="action-buttons">';
-                    
-                    if (!isAvailable) {
-                        buttonsHTML += `<button class="available-btn" onclick="markAvailable('${shiftId}')">✅ I'm Available</button>`;
-                    } else {
-                        buttonsHTML += `<button class="available-btn" onclick="unmarkAvailable('${shiftId}')" disabled>✅ You're Available</button>`;
-                    }
-                    
-                    if (!isNotAvailable) {
-                        buttonsHTML += `<button class="not-available-btn" onclick="markNotAvailable('${shiftId}')">❌ Not Available</button>`;
-                    } else {
-                        buttonsHTML += `<button class="not-available-btn" onclick="unmarkNotAvailable('${shiftId}')" disabled>❌ You're Not Available</button>`;
-                    }
-                    
-                    buttonsHTML += '</div>';
-                }
-                
-                // Manager delete button
-                if (currentRole === 'manager') {
-                    buttonsHTML += `<div class="action-buttons"><button class="delete-btn" onclick="deleteShift('${shiftId}')">🗑️ Delete Shift</button></div>`;
+                if (shift.claimedBy) {
+                    // Shift is claimed - show who claimed it and unclaim button
+                    claimSection = `
+                        <div class="shift-status">
+                            <div class="status-label">Status:</div>
+                            <div class="claimed-by">✅ Claimed by: ${shift.claimedBy}</div>
+                        </div>
+                        <button class="unclaim-btn" onclick="unclaimShift('${shiftId}', '${shift.claimedBy}')">
+                            ↩️ Unclaim Shift
+                        </button>
+                        <button class="delete-btn" onclick="deleteShift('${shiftId}')">
+                            🗑️ Delete
+                        </button>
+                    `;
+                } else {
+                    // Shift is available - show claim form
+                    claimSection = `
+                        <div class="shift-status">
+                            <div class="status-label">Status:</div>
+                            <div class="unclaimed">⚪ Available - No one claimed yet</div>
+                        </div>
+                        <div class="claim-form">
+                            <input 
+                                type="text" 
+                                id="staffName-${shiftId}" 
+                                placeholder="Enter your name to claim this shift"
+                                maxlength="30"
+                            >
+                            <button class="claim-btn" onclick="claimShift('${shiftId}')">
+                                ✋ Claim Shift
+                            </button>
+                        </div>
+                        <button class="delete-btn" onclick="deleteShift('${shiftId}')">
+                            🗑️ Delete
+                        </button>
+                    `;
                 }
                 
                 shiftCard.innerHTML = `
                     <div class="shift-header">
-                        <div class="shift-info">
-                            <div><strong>📅 Date:</strong> ${shift.date}</div>
-                            <div><strong>⏰ Time:</strong> ${shift.time}</div>
-                        </div>
-                        ${statusBadge}
+                        <div class="shift-date">📅 ${shift.date}</div>
+                        <div class="shift-time">⏰ ${shift.time}</div>
                     </div>
-                    ${availabilityHTML}
-                    ${buttonsHTML}
+                    ${claimSection}
                 `;
                 
                 shiftsList.appendChild(shiftCard);
             });
         });
 
-        // Step 10: Mark as available
-        window.markAvailable = async function(shiftId) {
-            if (!currentUser || currentRole !== 'staff') {
-                alert('Please login as staff first!');
+        // Claim a shift (Staff)
+        window.claimShift = async function(shiftId) {
+            const nameInput = document.getElementById(`staffName-${shiftId}`);
+            const staffName = nameInput.value.trim();
+
+            if (!staffName) {
+                alert('⚠️ Please enter your name!');
+                nameInput.focus();
                 return;
             }
 
             try {
                 await updateDoc(doc(db, 'shifts', shiftId), {
-                    availableStaff: arrayUnion(currentUser),
-                    notAvailableStaff: arrayRemove(currentUser)  // Remove from not-available if there
+                    claimedBy: staffName
                 });
+                
+                alert(`✅ Shift claimed by ${staffName}!`);
             } catch (error) {
-                console.error('Error:', error);
+                console.error('Error claiming shift:', error);
                 alert('❌ Error: ' + error.message);
             }
         };
 
-        // Step 11: Unmark as available
-        window.unmarkAvailable = async function(shiftId) {
-            try {
-                await updateDoc(doc(db, 'shifts', shiftId), {
-                    availableStaff: arrayRemove(currentUser)
-                });
-            } catch (error) {
-                console.error('Error:', error);
-                alert('❌ Error: ' + error.message);
-            }
-        };
-
-        // Step 12: Mark as not available
-        window.markNotAvailable = async function(shiftId) {
-            if (!currentUser || currentRole !== 'staff') {
-                alert('Please login as staff first!');
+        // Unclaim a shift
+        window.unclaimShift = async function(shiftId, staffName) {
+            const confirmUnclaim = confirm(`Are you sure ${staffName} wants to unclaim this shift?`);
+            
+            if (!confirmUnclaim) {
                 return;
             }
 
             try {
                 await updateDoc(doc(db, 'shifts', shiftId), {
-                    notAvailableStaff: arrayUnion(currentUser),
-                    availableStaff: arrayRemove(currentUser)  // Remove from available if there
+                    claimedBy: null
                 });
+                
+                alert('✅ Shift unclaimed successfully!');
             } catch (error) {
-                console.error('Error:', error);
+                console.error('Error unclaiming shift:', error);
                 alert('❌ Error: ' + error.message);
             }
         };
 
-        // Step 13: Unmark as not available
-        window.unmarkNotAvailable = async function(shiftId) {
-            try {
-                await updateDoc(doc(db, 'shifts', shiftId), {
-                    notAvailableStaff: arrayRemove(currentUser)
-                });
-            } catch (error) {
-                console.error('Error:', error);
-                alert('❌ Error: ' + error.message);
-            }
-        };
-
-        // Step 14: Delete shift (Manager only)
+        // Delete a shift (Manager)
         window.deleteShift = async function(shiftId) {
-            if (currentRole !== 'manager') {
-                alert('Only managers can delete shifts!');
-                return;
-            }
-
-            if (!confirm('Are you sure you want to delete this shift?')) {
+            const confirmDelete = confirm('⚠️ Are you sure you want to delete this shift?');
+            
+            if (!confirmDelete) {
                 return;
             }
 
             try {
                 await deleteDoc(doc(db, 'shifts', shiftId));
+                alert('✅ Shift deleted successfully!');
             } catch (error) {
-                console.error('Error:', error);
+                console.error('Error deleting shift:', error);
                 alert('❌ Error: ' + error.message);
             }
         };
-
-        // Allow Enter key to login
-        document.getElementById('nameInput').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                login();
-            }
-        });
     </script>
 </body>
 </html>
