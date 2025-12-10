@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shift Rota Lite</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+        
+        .user-select {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #e3f2fd;
+            border-radius: 5px;
+        }
+        
+        .user-select label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        select, input, button {
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        select {
+            width: 200px;
+        }
+        
+        .manager-section {
+            display: none;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #fff3e0;
+            border-radius: 5px;
+        }
+        
+        .create-shift {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .create-shift input {
+            flex: 1;
+        }
+        
+        button {
+            background: #2196F3;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #1976D2;
+        }
+        
+        .shifts-list {
+            margin-top: 30px;
+        }
+        
+        .shift-card {
+            background: #f9f9f9;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #2196F3;
+        }
+        
+        .shift-info {
+            margin-bottom: 10px;
+        }
+        
+        .shift-info strong {
+            color: #555;
+        }
+        
+        .claimed {
+            border-left-color: #4CAF50;
+            background: #f1f8f4;
+        }
+        
+        .claim-btn {
+            background: #4CAF50;
+        }
+        
+        .claim-btn:hover {
+            background: #45a049;
+        }
+        
+        .unclaim-btn {
+            background: #ff9800;
+        }
+        
+        .unclaim-btn:hover {
+            background: #e68900;
+        }
+        
+        .delete-btn {
+            background: #f44336;
+            margin-left: 10px;
+        }
+        
+        .delete-btn:hover {
+            background: #da190b;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📅 Shift Rota Lite</h1>
+        
+        <!-- User Selection -->
+        <div class="user-select">
+            <label>Who are you?</label>
+            <select id="userSelect">
+                <option value="">-- Select User --</option>
+                <option value="manager">Manager</option>
+                <option value="alice">Alice (Team Member)</option>
+                <option value="bob">Bob (Team Member)</option>
+                <option value="charlie">Charlie (Team Member)</option>
+            </select>
+        </div>
+        
+        <!-- Manager Section (Only visible to manager) -->
+        <div class="manager-section" id="managerSection">
+            <h2>Create New Shift</h2>
+            <div class="create-shift">
+                <input type="text" id="shiftDate" placeholder="e.g., Monday Dec 11">
+                <input type="text" id="shiftTime" placeholder="e.g., 9am-5pm">
+                <button onclick="createShift()">Create Shift</button>
+            </div>
+        </div>
+        
+        <!-- Shifts List -->
+        <div class="shifts-list">
+            <h2>Available Shifts</h2>
+            <div id="shiftsList" class="loading">
+                Loading shifts...
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK v11 (Modular) -->
+    <script type="module">
+        // Step 1: Import Firebase tools
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
+        import { getFirestore, collection, addDoc, onSnapshot, updateDoc, deleteDoc, doc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
+
+        // Step 2: Your Firebase Configuration
+        // TODO: Replace this with YOUR actual Firebase config
+        const firebaseConfig = {
+          apiKey: "AIzaSyA1iS35WyZbG6os0NJp-6t-WSrwPgMi134",
+  authDomain: "shift-rota-lite-12bc4.firebaseapp.com",
+  projectId: "shift-rota-lite-12bc4",
+  storageBucket: "shift-rota-lite-12bc4.firebasestorage.app",
+  messagingSenderId: "491733436798",
+  appId: "1:491733436798:web:b9dcf0cf20ac17d1f9cb2f",
+  measurementId: "G-LVCSZ4RQWS"
+};
+
+        // Step 3: Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Step 4: Track current user
+        let currentUser = '';
+
+        // Step 5: Handle user selection
+        document.getElementById('userSelect').addEventListener('change', function(e) {
+            currentUser = e.target.value;
+            
+            // Show manager section if user is manager
+            const managerSection = document.getElementById('managerSection');
+            if (currentUser === 'manager') {
+                managerSection.style.display = 'block';
+            } else {
+                managerSection.style.display = 'none';
+            }
+        });
+
+        // Step 6: Create a new shift (Manager only)
+        window.createShift = async function() {
+            if (currentUser !== 'manager') {
+                alert('Only managers can create shifts!');
+                return;
+            }
+
+            const date = document.getElementById('shiftDate').value;
+            const time = document.getElementById('shiftTime').value;
+
+            if (!date || !time) {
+                alert('Please fill in both date and time!');
+                return;
+            }
+
+            try {
+                await addDoc(collection(db, 'shifts'), {
+                    date: date,
+                    time: time,
+                    claimedBy: null,
+                    createdAt: serverTimestamp()
+                });
+
+                // Clear inputs
+                document.getElementById('shiftDate').value = '';
+                document.getElementById('shiftTime').value = '';
+                
+                alert('Shift created successfully!');
+            } catch (error) {
+                console.error('Error creating shift:', error);
+                alert('Error creating shift: ' + error.message);
+            }
+        };
+
+        // Step 7: Listen for real-time updates
+        onSnapshot(collection(db, 'shifts'), (snapshot) => {
+            const shiftsList = document.getElementById('shiftsList');
+            
+            if (snapshot.empty) {
+                shiftsList.innerHTML = '<p>No shifts available yet.</p>';
+                return;
+            }
+
+            shiftsList.innerHTML = '';
+            
+            snapshot.forEach((docSnap) => {
+                const shift = docSnap.data();
+                const shiftId = docSnap.id;
+                
+                const shiftCard = document.createElement('div');
+                shiftCard.className = 'shift-card' + (shift.claimedBy ? ' claimed' : '');
+                
+                let buttonsHTML = '';
+                
+                if (!shift.claimedBy && currentUser && currentUser !== 'manager') {
+                    // Show claim button
+                    buttonsHTML = `<button class="claim-btn" onclick="claimShift('${shiftId}')">Claim Shift</button>`;
+                } else if (shift.claimedBy === currentUser) {
+                    // Show unclaim button
+                    buttonsHTML = `<button class="unclaim-btn" onclick="unclaimShift('${shiftId}')">Unclaim</button>`;
+                }
+                
+                // Manager can delete any shift
+                if (currentUser === 'manager') {
+                    buttonsHTML += `<button class="delete-btn" onclick="deleteShift('${shiftId}')">Delete</button>`;
+                }
+                
+                shiftCard.innerHTML = `
+                    <div class="shift-info">
+                        <strong>Date:</strong> ${shift.date}<br>
+                        <strong>Time:</strong> ${shift.time}<br>
+                        <strong>Status:</strong> ${shift.claimedBy ? '✅ Claimed by ' + shift.claimedBy : '⚪ Available'}
+                    </div>
+                    ${buttonsHTML}
+                `;
+                
+                shiftsList.appendChild(shiftCard);
+            });
+        });
+
+        // Step 8: Claim a shift
+        window.claimShift = async function(shiftId) {
+            if (!currentUser || currentUser === 'manager') {
+                alert('Please select a team member to claim shifts!');
+                return;
+            }
+
+            try {
+                await updateDoc(doc(db, 'shifts', shiftId), {
+                    claimedBy: currentUser
+                });
+            } catch (error) {
+                console.error('Error claiming shift:', error);
+                alert('Error claiming shift: ' + error.message);
+            }
+        };
+
+        // Step 9: Unclaim a shift
+        window.unclaimShift = async function(shiftId) {
+            try {
+                await updateDoc(doc(db, 'shifts', shiftId), {
+                    claimedBy: null
+                });
+            } catch (error) {
+                console.error('Error unclaiming shift:', error);
+                alert('Error unclaiming shift: ' + error.message);
+            }
+        };
+
+        // Step 10: Delete a shift (Manager only)
+        window.deleteShift = async function(shiftId) {
+            if (currentUser !== 'manager') {
+                alert('Only managers can delete shifts!');
+                return;
+            }
+
+            if (!confirm('Are you sure you want to delete this shift?')) {
+                return;
+            }
+
+            try {
+                await deleteDoc(doc(db, 'shifts', shiftId));
+            } catch (error) {
+                console.error('Error deleting shift:', error);
+                alert('Error deleting shift: ' + error.message);
+            }
+        };
+    </script>
+</body>
+</html>
